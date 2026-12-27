@@ -1,9 +1,37 @@
-# Pax Suite downloads
+# Pax downloads
 
-[Choose a Mac app and chip](https://pax-suite.pages.dev/download/mac/) or [browse prereleases](https://github.com/Noonamous/Pax-Suite-Releases/releases).
+[Website](https://pax-suite.pages.dev/) · [Windows setup](https://pax-suite.pages.dev/download/windows/) · [Mac setup](https://pax-suite.pages.dev/download/mac/) · [PaxCue source](https://github.com/Noonamous/PaxCue)
 
-This repository holds downloadable release assets. The automatically generated source archives contain this README. Each app has its own terms and component notices. No license for a separate app or its artwork is implied by this repository.
+**Choose a version to download its ZIP.** Windows builds are unsigned previews. Mac builds are alpha 1, untested on a physical Mac. On a Mac, check **About This Mac**. An M-series chip means Apple silicon.
 
-The Mac alphas have never run on a physical Mac. Use a spare Mac outside a service, a fresh test account and fictional material. Keep all outputs off and leave venue devices disconnected. If macOS blocks launch, stop. Record the exact message without changing security settings.
+| App | Win<br>x64 | Apple<br>silicon | Mac<br>Intel |
+| --- | --- | --- | --- |
+| Pax Suite | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxsuite-v0.1.0-windows-preview.1/Pax-Suite-0.1.0-preview-win-x64-portable.zip) | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxsuite-v0.1.0-macos-alpha.1/PaxSuite-0.1.0-alpha.1-macos-arm64-trial.zip) | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxsuite-v0.1.0-macos-alpha.1/PaxSuite-0.1.0-alpha.1-macos-x64-trial.zip) |
+| PaxPlan | [1.0.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/pax-v1.0.0-windows-preview.1/Pax-1.0.0-preview.1-win-x64.zip) | [1.0.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/pax-v1.0.0-macos-alpha.1/Pax-1.0.0-alpha.1-macos-arm64-trial.zip) | [1.0.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/pax-v1.0.0-macos-alpha.1/Pax-1.0.0-alpha.1-macos-x64-trial.zip) |
+| PaxCue | [0.2.2](https://github.com/Noonamous/PaxCue/releases/download/v0.2.2-preview/PaxCue-v0.2.2-Preview-win-x64.zip) | [0.2.2](https://github.com/Noonamous/PaxCue/releases/download/v0.2.2-macos-alpha.1/PaxCue-0.2.2-alpha.1-macOS14-Apple-silicon-UNSIGNED-UNTESTED.zip) | [0.2.2](https://github.com/Noonamous/PaxCue/releases/download/v0.2.2-macos-alpha.1/PaxCue-0.2.2-alpha.1-macOS14-Intel-UNSIGNED-UNTESTED.zip) |
+| PaxLight | [0.3.0†](https://pax-suite.pages.dev/releases/paxlight/0.3.0-preview.1/PaxLight-0.3.0-preview.1-win-x64.zip)<br>[0.2.1](https://pax-suite.pages.dev/releases/paxlight/PaxLight-0.2.1-preview.1-win-x64.zip) | [0.2.1](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxlight-v0.2.1-preview.1-macos-alpha.1/PaxLight-0.2.1-preview.1-macos-alpha.1-arm64-trial.zip) | [0.2.1](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxlight-v0.2.1-preview.1-macos-alpha.1/PaxLight-0.2.1-preview.1-macos-alpha.1-x64-trial.zip) |
+| PaxTrack | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxtrack-v0.1.0-windows-preview.1/PaxTrack-0.1.0-preview-win-x64.zip) | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxtrack-v0.1.0-macos-alpha.1/PaxTrack-0.1.0-alpha.1-macOS-arm64-trial.zip) | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxtrack-v0.1.0-macos-alpha.1/PaxTrack-0.1.0-alpha.1-macOS-x64-trial.zip) |
 
-PaxCue is distributed separately through [its own releases](https://github.com/Noonamous/PaxCue/releases).
+† **PaxLight 0.3.0 on Windows can send real lighting commands.** Use [0.2.1 for simulation only](https://pax-suite.pages.dev/releases/paxlight/PaxLight-0.2.1-preview.1-win-x64.zip). For experimental output, read the [isolated test precautions](https://pax-suite.pages.dev/download/paxlight/#output-limits) first. The Mac build is simulation only.
+
+## Before you open a ZIP
+
+Use a spare computer outside a service. Use fictional data, disconnect venue equipment and keep outputs off. Check the ZIP against its SHA-256 below and extract it to a fresh folder. Mac builds have no Developer ID signature or notarization. If a device blocks launch, stop and record the exact message. Keep security settings unchanged.
+
+- **Pax Suite**, the launcher, needs Windows 11 x64 with the [.NET 10 Desktop Runtime for x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or macOS 14+. The Windows launcher manages PaxCue. Get the other apps separately here.
+- **PaxPlan** needs Windows 10 or 11 x64 or macOS 14+, with current Edge or Chrome. The ZIPs and apps still say **Pax**, the previous name. Use only fictional data. Keep real records and payments out. PaxPlan source is private.
+- **PaxCue** needs Windows 11 x64 with .NET 10 Desktop Runtime x64 and Windows PowerShell 5.1, or macOS 14+. Start with a fictional chart on one screen.
+- **PaxLight** needs .NET 10 Desktop Runtime x64 and WebView2 on Windows, or macOS 13+. Venue hardware is unverified.
+- **PaxTrack** includes its Windows runtime. Use macOS 15+ for the supported runtime on a Mac. Start in Silent rehearsal. No songs are included.
+
+## Release notes and checksums
+
+- **Pax Suite**  [Windows notes](https://github.com/Noonamous/Pax-Suite-Releases/releases/tag/paxsuite-v0.1.0-windows-preview.1) · [SHA-256](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxsuite-v0.1.0-windows-preview.1/SHA256SUMS.txt) · [Mac notes](https://github.com/Noonamous/Pax-Suite-Releases/releases/tag/paxsuite-v0.1.0-macos-alpha.1) · [SHA-256](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxsuite-v0.1.0-macos-alpha.1/SHA256SUMS.txt)
+- **PaxPlan**  [Windows notes](https://github.com/Noonamous/Pax-Suite-Releases/releases/tag/pax-v1.0.0-windows-preview.1) · [SHA-256](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/pax-v1.0.0-windows-preview.1/SHA256SUMS.txt) · [Mac notes](https://github.com/Noonamous/Pax-Suite-Releases/releases/tag/pax-v1.0.0-macos-alpha.1) · [SHA-256](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/pax-v1.0.0-macos-alpha.1/SHA256SUMS.txt)
+- **PaxCue**  [Windows notes](https://github.com/Noonamous/PaxCue/releases/tag/v0.2.2-preview) · [SHA-256](https://github.com/Noonamous/PaxCue/releases/download/v0.2.2-preview/SHA256SUMS.txt) · [Mac notes](https://github.com/Noonamous/PaxCue/releases/tag/v0.2.2-macos-alpha.1) · [SHA-256](https://github.com/Noonamous/PaxCue/releases/download/v0.2.2-macos-alpha.1/SHA256SUMS.txt)
+- **PaxLight**  [Rehearsal notes](https://pax-suite.pages.dev/releases/paxlight/release-notes.txt) · [SHA-256](https://pax-suite.pages.dev/releases/paxlight/SHA256SUMS.txt) · [Experimental notes](https://pax-suite.pages.dev/releases/paxlight/0.3.0-preview.1/release-notes.txt) · [SHA-256](https://pax-suite.pages.dev/releases/paxlight/0.3.0-preview.1/SHA256SUMS.txt) · [Mac notes](https://github.com/Noonamous/Pax-Suite-Releases/releases/tag/paxlight-v0.2.1-preview.1-macos-alpha.1) · [SHA-256](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxlight-v0.2.1-preview.1-macos-alpha.1/SHA256SUMS.txt)
+- **PaxTrack**  [Windows notes](https://github.com/Noonamous/Pax-Suite-Releases/releases/tag/paxtrack-v0.1.0-windows-preview.1) · [SHA-256](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxtrack-v0.1.0-windows-preview.1/SHA256SUMS.txt) · [Mac notes](https://github.com/Noonamous/Pax-Suite-Releases/releases/tag/paxtrack-v0.1.0-macos-alpha.1) · [SHA-256](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxtrack-v0.1.0-macos-alpha.1/SHA256SUMS.txt)
+
+[All release assets](https://github.com/Noonamous/Pax-Suite-Releases/releases) · [PaxCue releases](https://github.com/Noonamous/PaxCue/releases) · [Release manifest](https://pax-suite.pages.dev/releases/manifest-v1.json)
+
+This repository contains only this index and downloadable releases. The source archives GitHub generates here contain the README. Application packages include their own licenses and third-party notices. For PaxLight source, use the [Windows release page](https://pax-suite.pages.dev/download/paxlight/#source).
