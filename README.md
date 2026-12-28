@@ -24,7 +24,7 @@ Use a spare computer outside a service. Use fictional data, disconnect venue equ
 
 - **Pax Suite**, the launcher, runs on Windows 11 x64 with the [.NET 10 Desktop Runtime for x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). The Windows launcher manages PaxCue. Get the other apps separately here.
 - **PaxPlan** needs current Edge or Chrome on either platform. On Windows, use Windows 10 or 11 x64. It was called **Pax** until Windows preview 2 and Mac alpha 2. To bring practice records from Windows preview 1, or to recover them there, [follow the Windows notes](https://github.com/Noonamous/Pax-Suite-Releases/releases/tag/paxplan-v1.0.0-windows-preview.2). Use only fictional data. Keep real records and payments out. PaxPlan source is private.
-- **PaxCue** for Windows requires Windows 11 x64 with .NET 10 Desktop Runtime x64 and Windows PowerShell 5.1. Start with a fictional chart on one screen.
+- **PaxCue** for Windows requires Windows 11 x64 with .NET 10 Desktop Runtime x64 and Windows PowerShell 5.1. Start with a fictional chart on one screen.<br>**Mac alpha 1.** A WAV or AVI file may not become ready to play. If it stalls, stop playback and reopen the file in preview. Don’t rely on it for a live service. This issue hasn’t been confirmed on a Mac.
 - **PaxLight** needs .NET 10 Desktop Runtime x64 and WebView2 on Windows, or macOS 13+. Venue hardware is untested.
 - **PaxTrack** includes its Windows runtime. We recommend macOS 15+ on a Mac. Start in Silent rehearsal. No songs are included.
 
