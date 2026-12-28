@@ -1,0 +1,121 @@
+# One-off smoke test of an already published PaxCue alpha on a standard, free GitHub-hosted macOS runner.
+# It runs only when this scratch branch is pushed. No secrets, no token permissions, no actions, no uploads.
+name: PaxCue Mac alpha smoke test
+on:
+  push:
+    branches: [scratch/paxcue-macos-smoke-20261227]
+permissions: {}
+defaults:
+  run:
+    shell: bash
+jobs:
+  smoke:
+    if: github.run_attempt == 1
+    runs-on: macos-15
+    timeout-minutes: 5
+    env:
+      URL: https://github.com/Noonamous/PaxCue/releases/download/v0.2.2-macos-alpha.1/PaxCue-0.2.2-alpha.1-macOS14-Apple-silicon-UNSIGNED-UNTESTED.zip
+      SHA: 4c7f87b53eef5522846a2635bf4a3d791a6ea5e6b0789957e1c915d92adcfc74
+      SIZE: 50720457
+    steps:
+      - name: Runner
+        run: |
+          sw_vers; uname -m; sysctl -n machdep.cpu.brand_string hw.model hw.memsize
+          echo "Runner: $RUNNER_NAME, $RUNNER_ENVIRONMENT, image ${ImageOS:-?} ${ImageVersion:-?}"
+          echo "Gatekeeper setting on this image (read only): $(spctl --status 2>&1)"
+          test "$(uname -m)" = arm64
+          { echo "### Runner"; echo "macOS $(sw_vers -productVersion) ($(sw_vers -buildVersion)), $(sysctl -n machdep.cpu.brand_string), $(uname -m), image ${ImageVersion:-?}"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Download and validate the archive
+        id: get
+        run: |
+          mkdir "$RUNNER_TEMP/smoke"; cd "$RUNNER_TEMP/smoke"
+          curl -sSfL --max-time 60 -o cue.zip "$URL"
+          test "$(stat -f %z cue.zip)" = "$SIZE"
+          echo "$SHA  cue.zip" | shasum -a 256 -c -
+          unzip -tq cue.zip
+          ditto -x -k cue.zip .
+          app="PaxCue Trial/PaxCue.app"
+          plutil -lint "$app/Contents/Info.plist"
+          for k in CFBundleIdentifier CFBundleShortVersionString CFBundleVersion LSMinimumSystemVersion; do echo "$k = $(plutil -extract $k raw "$app/Contents/Info.plist")"; done
+          test -x "$app/Contents/MacOS/PaxCue"
+          test "$(lipo -archs "$app/Contents/MacOS/PaxCue")" = arm64
+          echo "ok=1" >> "$GITHUB_OUTPUT"
+          echo "- PASS: size, SHA-256, archive integrity, Info.plist, arm64 program" >> "$GITHUB_STEP_SUMMARY"
+      - name: Signature facts (information only)
+        run: |
+          set +e; cd "$RUNNER_TEMP/smoke/PaxCue Trial"
+          codesign -dv PaxCue.app/Contents/MacOS/PaxCue 2>&1 | grep -E 'Identifier|Signature|TeamIdentifier|flags'
+          echo "Gatekeeper assessment: $(spctl --assess --type execute -v PaxCue.app 2>&1 | tr '\n' ' ')"
+          echo "Quarantine marks: $(xattr -r PaxCue.app | grep -c quarantine) (curl does not add one, so the first-open security dialog is not tested here)"
+          exit 0
+      - name: Launch as the included guide describes
+        id: launch
+        run: |
+          set +e; cd "$RUNNER_TEMP/smoke"
+          cat > windows.swift <<'S'
+          import CoreGraphics
+          import Foundation
+          let want = Int(CommandLine.arguments.last ?? "") ?? 0
+          let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+          func number(_ v: Any?) -> Int { return (v as? NSNumber)?.intValue ?? 0 }
+          for w in list {
+              let pid = number(w["kCGWindowOwnerPID"])
+              let owner = w["kCGWindowOwnerName"] as? String ?? "?"
+              let b = w["kCGWindowBounds"] as? [String: Any] ?? [:]
+              let width = number(b["Width"]), height = number(b["Height"]), layer = number(w["kCGWindowLayer"])
+              let mine = pid == want && layer == 0 && width >= 400 && height >= 300
+              print("\(mine ? "APP-WINDOW" : "other") owner=\(owner) pid=\(pid) layer=\(layer) size=\(width)x\(height)")
+          }
+          S
+          swiftc -o windows windows.swift || { echo "window probe did not compile"; exit 1; }
+          cd "PaxCue Trial"
+          PRESENTER_STUDIO_HOME="$PWD/Profile" ./PaxCue.app/Contents/MacOS/PaxCue > ../app.out 2>&1 &
+          pid=$!; seen=0
+          for i in $(seq 1 40); do
+            sleep 1; kill -0 $pid 2>/dev/null || break
+            if ../windows $pid | grep -q '^APP-WINDOW'; then seen=$i; break; fi
+          done
+          sleep 10
+          alive=no; kill -0 $pid 2>/dev/null && alive=yes
+          echo "Window first seen after: ${seen}s (0 = never). Still running 10s later: $alive"
+          ps -o pid,stat,etime,%cpu,rss,comm -p $pid
+          echo "--- windows on the runner's desktop"; ../windows $pid
+          echo "--- native libraries in the process"; lsof -nP -p $pid 2>/dev/null | grep -oE 'lib(coreclr|clrjit|AvaloniaNative|SkiaSharp|HarfBuzzSharp|PresenterMac)\.dylib' | sort -u
+          echo "--- network sockets"; lsof -nP -a -p $pid -i 2>/dev/null || echo none
+          echo "--- profile files"; find Profile -type f 2>/dev/null | head -30
+          echo "--- app output"; head -c 3000 ../app.out
+          echo "--- app problem log"; cat Profile/Logs/problems.txt 2>/dev/null | head -60 || true
+          code="not exited"
+          if [ $alive = yes ]; then
+            kill -TERM $pid; for i in 1 2 3 4 5 6 7 8; do kill -0 $pid 2>/dev/null || break; sleep 1; done
+            if kill -0 $pid 2>/dev/null; then echo "did not end on TERM; stopped"; kill -9 $pid; fi
+          fi
+          wait $pid; code=$?; echo "exit code after the test ended it: $code"
+          if [ $alive = yes ] && [ $seen -gt 0 ]; then echo "- PASS: launched, window on screen after ${seen}s, still running 10s later" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          echo "- FAIL: launch (window seen: ${seen}s, running: $alive, exit $code)" >> "$GITHUB_STEP_SUMMARY"; exit 1
+      - name: The app's own built-in checks, made-up data only
+        if: ${{ !cancelled() && steps.get.outputs.ok == '1' }}
+        run: |
+          set +e; cd "$RUNNER_TEMP/smoke"; mkdir -p checks/Home
+          cp -R "PaxCue Trial/PaxCue.app/Contents/MacOS" checks/Release
+          export PRESENTER_STUDIO_HOME="$PWD/checks/Home"; bad=0
+          for mode in workspace slide-desk frame; do
+            id=$(uuidgen | tr -d '-' | tr 'A-F' 'a-f')
+            checks/Release/PaxCue --verify "--$mode" "--evidence-id=$id" > "checks/$mode.out" 2>&1 &
+            pid=$!; n=0
+            while kill -0 $pid 2>/dev/null && [ $n -lt 40 ]; do sleep 1; n=$((n+1)); done
+            kill -0 $pid 2>/dev/null && { echo "$mode: time limit"; kill -9 $pid; }
+            wait $pid; code=$?; f="checks/Release/rehearsal-$id/quick.txt"
+            if [ $code -eq 0 ] && [ -s "$f" ]; then word=PASS; else word=FAIL; bad=1; fi
+            echo "[$word] $mode, exit $code, ${n}s"; head -c 2500 "$f" 2>/dev/null; echo; head -c 1500 "checks/$mode.out"
+            echo "- $word: built-in check \`$mode\` (exit $code, ${n}s)" >> "$GITHUB_STEP_SUMMARY"
+          done
+          echo "--- problem log"; head -60 checks/Home/Logs/problems.txt 2>/dev/null
+          exit $bad
+      - name: Crash reports
+        if: ${{ !cancelled() }}
+        run: |
+          set +e; shopt -s nullglob
+          found=("$HOME"/Library/Logs/DiagnosticReports/PaxCue*); echo "PaxCue crash reports: ${#found[@]}"
+          for f in "${found[@]}"; do echo "== ${f##*/}"; head -c 5000 "$f"; done
+          exit 0
