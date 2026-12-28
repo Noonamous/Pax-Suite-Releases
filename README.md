@@ -4,6 +4,8 @@
 
 **Choose a version to download its ZIP.** Windows builds are unsigned previews. Mac builds are alphas, untested on a physical Mac. On a Mac, check **About This Mac**. An M-series chip means Apple silicon.
 
+> **PaxPlan on Mac, alphas 1–3.** Use fictional data only. Your session can stay signed in after sleep. Don’t rely on closing the lid or the app window. **Sign out or quit PaxPlan (⌘Q) before leaving the Mac.**
+
 | App | Win<br>x64 | Apple<br>silicon | Mac<br>Intel |
 | --- | --- | --- | --- |
 | Pax Suite | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxsuite-v0.1.0-windows-preview.1/Pax-Suite-0.1.0-preview-win-x64-portable.zip) | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxsuite-v0.1.0-macos-alpha.1/PaxSuite-0.1.0-alpha.1-macos-arm64-trial.zip) | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxsuite-v0.1.0-macos-alpha.1/PaxSuite-0.1.0-alpha.1-macos-x64-trial.zip) |
@@ -12,17 +14,19 @@
 | PaxLight | [0.3.0†](https://pax-suite.pages.dev/releases/paxlight/0.3.0-preview.1/PaxLight-0.3.0-preview.1-win-x64.zip)<br>[0.2.1](https://pax-suite.pages.dev/releases/paxlight/PaxLight-0.2.1-preview.1-win-x64.zip) | [0.2.1](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxlight-v0.2.1-preview.1-macos-alpha.1/PaxLight-0.2.1-preview.1-macos-alpha.1-arm64-trial.zip) | [0.2.1](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxlight-v0.2.1-preview.1-macos-alpha.1/PaxLight-0.2.1-preview.1-macos-alpha.1-x64-trial.zip) |
 | PaxTrack | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxtrack-v0.1.0-windows-preview.1/PaxTrack-0.1.0-preview-win-x64.zip) | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxtrack-v0.1.0-macos-alpha.1/PaxTrack-0.1.0-alpha.1-macOS-arm64-trial.zip) | [0.1.0](https://github.com/Noonamous/Pax-Suite-Releases/releases/download/paxtrack-v0.1.0-macos-alpha.1/PaxTrack-0.1.0-alpha.1-macOS-x64-trial.zip) |
 
-† **PaxLight 0.3.0 on Windows can send real lighting commands.** Use [0.2.1 for simulation only](https://pax-suite.pages.dev/releases/paxlight/PaxLight-0.2.1-preview.1-win-x64.zip). For experimental output, read the [isolated test precautions](https://pax-suite.pages.dev/download/paxlight/#output-limits) first. The Mac build is simulation only.
+† **PaxLight 0.3.0 on Windows can send real lighting commands.** Even after PaxLight stops sending sACN, fixtures may hold the last look. Check the lighting desk and the fixtures to confirm blackout. Use [0.2.1 for simulation only](https://pax-suite.pages.dev/releases/paxlight/PaxLight-0.2.1-preview.1-win-x64.zip). For experimental output, read the [isolated test precautions](https://pax-suite.pages.dev/download/paxlight/#output-limits) first. The Mac build is simulation only.
 
 ## Before you open a ZIP
 
 Use a spare computer outside a service. Use fictional data, disconnect venue equipment and keep outputs off. Check the ZIP against its SHA-256 below and extract it to a fresh folder. Mac builds have no Developer ID signature or notarization. If a device blocks launch, stop and record the exact message. Keep security settings unchanged.
 
-- **Pax Suite**, the launcher, needs Windows 11 x64 with the [.NET 10 Desktop Runtime for x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or macOS 14+. The Windows launcher manages PaxCue. Get the other apps separately here.
-- **PaxPlan** needs Windows 10 or 11 x64 or macOS 14+, with current Edge or Chrome. It was called **Pax** until Windows preview 2 and Mac alpha 2. To bring practice records from Windows preview 1, or to recover them there, [follow the Windows notes](https://github.com/Noonamous/Pax-Suite-Releases/releases/tag/paxplan-v1.0.0-windows-preview.2). Use only fictional data. Keep real records and payments out. PaxPlan source is private.
-- **PaxCue** needs Windows 11 x64 with .NET 10 Desktop Runtime x64 and Windows PowerShell 5.1, or macOS 14+. Start with a fictional chart on one screen.
-- **PaxLight** needs .NET 10 Desktop Runtime x64 and WebView2 on Windows, or macOS 13+. Venue hardware is unverified.
-- **PaxTrack** includes its Windows runtime. Use macOS 15+ for the supported runtime on a Mac. Start in Silent rehearsal. No songs are included.
+**We recommend macOS 15 or later** for Pax Suite, PaxPlan, PaxCue and PaxTrack. [Microsoft’s .NET 10 support list](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md) starts at macOS 15, even where a ZIP or guide lists an earlier minimum.
+
+- **Pax Suite**, the launcher, runs on Windows 11 x64 with the [.NET 10 Desktop Runtime for x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). The Windows launcher manages PaxCue. Get the other apps separately here.
+- **PaxPlan** needs current Edge or Chrome on either platform. On Windows, use Windows 10 or 11 x64. It was called **Pax** until Windows preview 2 and Mac alpha 2. To bring practice records from Windows preview 1, or to recover them there, [follow the Windows notes](https://github.com/Noonamous/Pax-Suite-Releases/releases/tag/paxplan-v1.0.0-windows-preview.2). Use only fictional data. Keep real records and payments out. PaxPlan source is private.
+- **PaxCue** for Windows requires Windows 11 x64 with .NET 10 Desktop Runtime x64 and Windows PowerShell 5.1. Start with a fictional chart on one screen.
+- **PaxLight** needs .NET 10 Desktop Runtime x64 and WebView2 on Windows, or macOS 13+. Venue hardware is untested.
+- **PaxTrack** includes its Windows runtime. We recommend macOS 15+ on a Mac. Start in Silent rehearsal. No songs are included.
 
 ## Release notes and checksums
 
