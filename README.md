@@ -4,6 +4,8 @@
 
 **Choose a version to download its ZIP.** Windows builds are unsigned previews. Mac builds are alphas, untested on a physical Mac. On a Mac, check **About This Mac**. An M-series chip means Apple silicon.
 
+> **Manual Mac archives.** The PaxPlan, PaxCue, PaxLight and PaxTrack Mac ZIPs below are for isolated testing only. Skip those versions if Pax Suite offers them.
+
 > **PaxPlan on Mac, alphas 1–3.** Use fictional data only. Your session can stay signed in after sleep. Don’t rely on closing the lid or the app window. **Sign out or quit PaxPlan (⌘Q) before leaving the Mac.**
 
 | App | Win<br>x64 | Apple<br>silicon | Mac<br>Intel |
@@ -19,6 +21,8 @@
 ## Before you open a ZIP
 
 Use a spare computer outside a service. Use fictional data, disconnect venue equipment and keep outputs off. Check the ZIP against its SHA-256 below and extract it to a fresh folder. Mac builds have no Developer ID signature or notarization. If a device blocks launch, stop and record the exact message. Keep security settings unchanged.
+
+**Mac security.** The Apple silicon and Intel builds of PaxCue 0.2.2 alpha 1, PaxLight 0.2.1 preview 1 and PaxTrack 0.1.0 alpha 1 have incomplete app bundle seals. Gatekeeper may block launch or report a damaged app. Neither outcome has been observed on a Mac for these PaxLight or PaxTrack builds. If blocked, stop and keep security settings unchanged.
 
 **We recommend macOS 15 or later** for Pax Suite, PaxPlan, PaxCue and PaxTrack. [Microsoft’s .NET 10 support list](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md) starts at macOS 15, even where a ZIP or guide lists an earlier minimum.
 
